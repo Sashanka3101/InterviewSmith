@@ -1,0 +1,141 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// -----------------------------------------------------------------------------
+// USER & SETTINGS
+// -----------------------------------------------------------------------------
+model UserSettings {
+  id              String   @id @default(uuid())
+  username        String   @unique @default("admin") // Default for migration, will be updated
+  password        String   @default("1234")          // Plaintext for simple prototype
+  role            String   @default("USER")          // ADMIN or USER
+  name            String   @default("Candidate")
+  targetDate      DateTime?
+  interviewReadiness Int     @default(0) // 0-100
+  streak          Int      @default(0)
+  lastActiveAt    DateTime @default(now())
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+// -----------------------------------------------------------------------------
+// CURRICULUM HIERARCHY
+// -----------------------------------------------------------------------------
+model Phase {
+  id          String   @id @default(uuid())
+  name        String   // e.g., "Core Foundations"
+  order       Int      // 1, 2, 3...
+  description String?
+  
+  topics      Topic[]
+}
+
+model Topic {
+  id          String   @id @default(uuid())
+  name        String   // e.g., "Arrays", "Binary Search"
+  description String?
+  order       Int
+  
+  phaseId     String
+  phase       Phase    @relation(fields: [phaseId], references: [id])
+  
+  patterns    Pattern[]
+  
+  // Topic-level Mastery
+  masteryScore Int     @default(0) // 0-100
+  isMastered   Boolean @default(false)
+}
+
+model Pattern {
+  id          String   @id @default(uuid())
+  name        String   // e.g., "Sliding Window - Fixed"
+  description String?
+  intuition   String?  // Markdown for "Visual Intuition" text
+  theory      String?  // Detailed markdown theory
+  youtubeUrl  String?  // Link to video explanation
+  
+  topicId     String
+  topic       Topic    @relation(fields: [topicId], references: [id])
+  
+  questions   Question[]
+}
+
+// -----------------------------------------------------------------------------
+// QUESTIONS & BANK
+// -----------------------------------------------------------------------------
+model Question {
+  id          String   @id @default(uuid())
+  title       String
+  slug        String   @unique
+  difficulty  String   // Easy, Medium, Hard
+  leetcodeUrl String?  // Direct link to LeetCode
+  youtubeUrl  String?  // Specific video solution for this question
+  
+  description String   // Markdown problem statement
+  examples    String   // JSON string of examples
+  constraints String   // Markdown
+  
+  // Metadata
+  timeLimit   Int      // Expected minutes (e.g., 20)
+  optimalTimeComplexity  String // e.g., "O(n)"
+  optimalSpaceComplexity String // e.g., "O(1)"
+  
+  patternId   String
+  pattern     Pattern  @relation(fields: [patternId], references: [id])
+  
+  attempts    Attempt[]
+  
+  // Revision logic
+  lastAttemptAt DateTime?
+  nextReviewAt  DateTime? // Spaced repetition
+  isSolved      Boolean   @default(false)
+  bestScore     Int       @default(0)
+  notes         String?   // User's personal study notes
+}
+
+// -----------------------------------------------------------------------------
+// PROGRESS & ANALYTICS
+// -----------------------------------------------------------------------------
+model Attempt {
+  id          String   @id @default(uuid())
+  questionId  String
+  question    Question @relation(fields: [questionId], references: [id])
+  
+  timestamp   DateTime @default(now())
+  duration    Int      // Seconds taken
+  
+  code        String   // The solution code
+  language    String   @default("java")
+  
+  // self-evaluation
+  complexityTime  String
+  complexitySpace String
+  
+  // Scores (1-5)
+  explanationScore Int
+  codeQualityScore Int
+  
+  // System evaluation
+  correctness     Boolean // Manually marked or test-case passed
+  
+  // Final composite score 0-100
+  totalScore      Int
+}
+
+model DailyPlan {
+  id          String   @id @default(uuid())
+  date        DateTime @default(now()) // Stored as YYYY-MM-DD usually, or midnight
+  isCompleted Boolean  @default(false)
+  
+  // JSON array of task items: { type: "THEORY"|"PROBLEM", id: "...", status: "TODO"|"DONE" }
+  tasksJson   String   
+}
