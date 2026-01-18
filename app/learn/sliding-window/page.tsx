@@ -14,15 +14,7 @@ export default function SlidingWindowPage() {
     const [history, setHistory] = useState<string[]>([]);
 
     // Simulation Step
-    useEffect(() => {
-        if (windowStart === 0 && isPlaying) {
-            // Initialize first window
-            const sum = array.slice(0, k).reduce((a, b) => a + b, 0);
-            setCurrentSum(sum);
-            setMaxSum(sum);
-            setHistory([`Initialized window [0..${k - 1}] sum = ${sum}`]);
-        }
-    }, [isPlaying, windowStart]);
+    // Initialize moved to togglePlay to avoid effect side-effects
 
     useEffect(() => {
         let interval: NodeJS.Timeout;
@@ -96,7 +88,15 @@ export default function SlidingWindowPage() {
             </div>
 
             <div className="flex gap-4 justify-center">
-                <button className="btn btn-primary px-8" onClick={() => setIsPlaying(!isPlaying)}>
+                <button className="btn btn-primary px-8" onClick={() => {
+                    if (!isPlaying && windowStart === 0) {
+                        const sum = array.slice(0, k).reduce((a, b) => a + b, 0);
+                        setCurrentSum(sum);
+                        setMaxSum(sum);
+                        setHistory([`Initialized window [0..${k - 1}] sum = ${sum}`]);
+                    }
+                    setIsPlaying(!isPlaying);
+                }}>
                     <Play size={20} className="mr-2" /> {isPlaying ? "Pause" : "Start Simulation"}
                 </button>
                 <button className="btn btn-ghost" onClick={reset}>

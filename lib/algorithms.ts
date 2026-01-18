@@ -32,6 +32,7 @@ export async function updateTopicMastery(topicId: string) {
 
     if (!topic) return;
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const allQuestions = topic.patterns.flatMap((p: any) => p.questions);
     if (allQuestions.length === 0) return;
 
@@ -39,7 +40,7 @@ export async function updateTopicMastery(topicId: string) {
     let earnedScore = 0;
 
     for (const q of allQuestions) {
-        // Determine best score for this question
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const bestAttempt = q.attempts.reduce((max: number, curr: any) =>
             curr.totalScore > max ? curr.totalScore : max, 0);
 
@@ -108,7 +109,9 @@ export async function generateDailyTasks(): Promise<TaskItem[]> {
 
     if (activeTopic) {
         // Find the first pattern that has unsolved questions
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const targetPattern = activeTopic.patterns.find((p: any) =>
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             p.questions.some((q: any) => !q.isSolved)
         );
 

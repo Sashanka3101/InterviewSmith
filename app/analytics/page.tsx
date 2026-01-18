@@ -23,6 +23,7 @@ export default async function AnalyticsPage() {
 
     // Create a map of date strings to attempt counts
     const activityMap = new Map();
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     attempts.forEach((a: any) => {
         const dateStr = format(a.timestamp, 'yyyy-MM-dd');
         activityMap.set(dateStr, (activityMap.get(dateStr) || 0) + 1);
@@ -105,6 +106,7 @@ export default async function AnalyticsPage() {
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-zinc-100">
+                            {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
                             {attempts.map((attempt: any) => (
                                 <tr key={attempt.id} className="hover:bg-zinc-50 transition-colors">
                                     <td className="px-6 py-4 font-mono text-xs">{format(attempt.timestamp, "MMM d, HH:mm")}</td>

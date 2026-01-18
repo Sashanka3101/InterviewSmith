@@ -32,6 +32,7 @@ export async function POST() {
                                     theory: pattern.theory,
                                     youtubeUrl: pattern.youtubeUrl,
                                     questions: {
+                                        // eslint-disable-next-line @typescript-eslint/no-explicit-any
                                         create: pattern.questions.map(q => ({
                                             title: q.title,
                                             slug: q.slug,
@@ -43,7 +44,8 @@ export async function POST() {
                                             timeLimit: q.timeLimit,
                                             optimalTimeComplexity: q.optimalTimeComplexity,
                                             optimalSpaceComplexity: q.optimalSpaceComplexity,
-                                            youtubeUrl: (q as any).youtubeUrl // Cast to any until type definition is updated globally
+                                            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                                            youtubeUrl: (q as any).youtubeUrl
                                         }))
                                     }
                                 }))

@@ -1,11 +1,13 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { Play, CheckCircle, Circle, BookOpen, Layers, Terminal, Maximize2, ExternalLink, Youtube, Save } from 'lucide-react';
+import { useState } from 'react';
+import { CheckCircle, Circle, BookOpen, ExternalLink, Youtube, Save } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useRouter } from 'next/navigation';
 
-export function SolverClient({ question }: { question: any }) {
+export function SolverClient({ question }:
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    { question: any }) {
     const router = useRouter();
     const [isSolved, setIsSolved] = useState(question.isSolved);
     const [notes, setNotes] = useState(question.notes || "");

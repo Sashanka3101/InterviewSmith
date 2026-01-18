@@ -1,7 +1,7 @@
-import { generateDailyTasks, updateTopicMastery } from "@/lib/algorithms";
+import { generateDailyTasks } from "@/lib/algorithms";
 import { db } from "@/lib/db";
 import Link from "next/link";
-import { CheckCircle, Play, Flame, Trophy, Activity, ArrowRight, Zap } from "lucide-react";
+import { Play, Flame, Trophy, Activity, ArrowRight, Zap } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export const dynamic = 'force-dynamic';
@@ -29,7 +29,7 @@ export default async function Dashboard() {
           <h1 className="text-4xl font-extrabold text-foreground tracking-tight mb-2 font-[family-name:var(--font-outfit)]">
             Good evening, <span className="text-gradient">{userSettings.name}</span>
           </h1>
-          <p className="text-muted-foreground text-lg">Your path to FAANG mastery continues today.</p>
+          <p className="text-muted-foreground">Here&apos;s what you need to focus on today.</p>
         </div>
         <div className="hidden md:flex items-center gap-2 px-4 py-2 bg-white rounded-full border border-zinc-200 shadow-sm">
           <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
@@ -96,7 +96,7 @@ export default async function Dashboard() {
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-2xl font-bold text-foreground flex items-center gap-3">
             <Zap className="text-yellow-500 fill-yellow-500" size={24} />
-            Today's Protocol
+            Today&apos;s Protocol
           </h2>
           <span className="text-sm text-muted-foreground bg-white px-3 py-1 rounded-full border border-zinc-200 shadow-sm">
             Est. Time: 1h 45m
